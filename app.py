@@ -1,12 +1,12 @@
-import base64                              # turns the cloud picture into text the page can use
+import base64                              # turns the picture into text the page can use
 import os
 import sys
 sys.path.insert(0, "src")
 
 import streamlit as st                     # the web page toolkit
 
-if "GEMINI_API_KEY" in st.secrets:         # on Streamlit Cloud the key lives in secrets, not in environment variables
-    os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+if not os.path.exists(".env"):             # on your laptop the .env file holds the key, so skip secrets
+    os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]   # on Streamlit Cloud, read it from secrets
 
 from answer import answer                  # our Gemini answer step
 from index import search, build_index      # our ChromaDB search step
@@ -18,15 +18,15 @@ if not os.path.exists("chroma_db"):        # the search index is not in GitHub, 
 def get_answer(q):
     return answer(q), search(q)
 
-# Black buttons with white text for the suggestion row
+# Black buttons with white text, wrapping long labels
 button_css = """<style>
 div[data-testid="stHorizontalBlock"] button {
     background-color: #000000;
-    color: #FFFFFF;
     border: none;
 }
 div[data-testid="stHorizontalBlock"] button p {
     color: #FFFFFF;
+    white-space: normal;
 }
 </style>"""
 st.markdown(button_css, unsafe_allow_html=True)
@@ -45,7 +45,19 @@ if os.path.exists("assets/clouds.jpg"):
     st.markdown(background_css, unsafe_allow_html=True)
 
 st.title("AI Product Brief Copilot")
-st.caption("Ask a question about the Northfold Lumen Denim Jacket brief.")
+st.write(
+    "This is a prototype that answers questions about one sample product brief, "
+    "a fictional denim jacket called the Northfold Lumen. It answers only from that brief. "
+    "Anything outside it gets \"I don't know.\""
+)
+
+with st.expander("How it works"):
+    st.write(
+        "1. The brief's PDF is split into short sections.\n"
+        "2. Each section is turned into numbers that capture its meaning.\n"
+        "3. Your question is matched to the most similar sections.\n"
+        "4. Gemini writes an answer using only those sections, and the page numbers are shown as sources."
+    )
 
 # The stock flat lay photo, if the file is there
 if os.path.exists("assets/flat_lay.jpg"):
@@ -54,19 +66,38 @@ if os.path.exists("assets/flat_lay.jpg"):
 if "history" not in st.session_state:      # create the notepad once per browser tab
     st.session_state.history = []
 
-SUGGESTIONS = [
-    "How much does the jacket cost?",
-    "What material is it made of?",
-    "How do I wash it?",
-    "When does it launch?",
-]
+# Every question the brief can answer, grouped by topic
+GROUPS = {
+    "Price and delivery": [
+        "How much does the jacket cost?",
+        "Is shipping free on a $120 order?",
+        "How long does standard delivery take?",
+    ],
+    "Returns": [
+        "What is the return policy?",
+        "How long do refunds take?",
+        "Can I return a worn jacket?",
+    ],
+    "Materials and care": [
+        "What material is the jacket made of?",
+        "How should I wash the jacket?",
+        "Can I tumble dry it?",
+    ],
+    "Fit and launch": [
+        "What sizes are available?",
+        "Does the jacket run large or small?",
+        "When does the jacket launch?",
+    ],
+}
 
-st.write("Try a question:")
-cols = st.columns(len(SUGGESTIONS))
+st.subheader("Questions you can ask")
 clicked = None
-for col, text in zip(cols, SUGGESTIONS):   # one button per suggestion
-    if col.button(text):
-        clicked = text
+for group, questions in GROUPS.items():
+    st.markdown(f"**{group}**")
+    cols = st.columns(3)
+    for i, text in enumerate(questions):   # one button per question, filling its column
+        if cols[i % 3].button(text, key=text, use_container_width=True):
+            clicked = text
 
 question = st.text_input("Or type your own question", placeholder="e.g. Does it come in blue?")
 if st.button("Ask") and question:
