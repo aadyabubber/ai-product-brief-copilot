@@ -3,9 +3,13 @@ import os
 import sys
 sys.path.insert(0, "src")
 
-import streamlit as st
-from answer import answer
-from index import search, build_index
+import streamlit as st                     # the web page toolkit
+
+if "GEMINI_API_KEY" in st.secrets:         # on Streamlit Cloud the key lives in secrets, not in environment variables
+    os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+
+from answer import answer                  # our Gemini answer step
+from index import search, build_index      # our ChromaDB search step
 
 if not os.path.exists("chroma_db"):        # the search index is not in GitHub, so build it on first start
     build_index("data/product_brief.pdf")
