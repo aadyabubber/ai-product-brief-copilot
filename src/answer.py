@@ -13,6 +13,7 @@ def answer(question):
     context = "\n\n".join(f"[page {h['page']}] {h['text']}" for h in hits)
     prompt = f"""Answer the question using only the text below.
 If the answer is not in the text, say you don't know.
+Answer in one complete sentence.
 
 Text:
 {context}
