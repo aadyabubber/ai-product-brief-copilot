@@ -9,9 +9,9 @@ if not os.path.exists(".env"):             # on your laptop the .env file holds 
     os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]   # on Streamlit Cloud, read it from secrets
 
 from answer import answer                  # our Gemini answer step
-from index import search, build_index      # our ChromaDB search step
+from index import search, build_index, collection     # our ChromaDB search step
 
-if not os.path.exists("chroma_db"):        # the search index is not in GitHub, so build it on first start
+if collection.count() == 0:                # build the index when it is empty, not when the folder is missing
     build_index("data/product_brief.pdf")
 
 @st.cache_data(show_spinner=False)         # remember results so repeat questions cost no Gemini call
