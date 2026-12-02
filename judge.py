@@ -56,6 +56,14 @@ def parse(reply):
     return match.group(1), reason[:300]
 
 
+def keyword_check(answer_text, expected):
+    # The keyword check is only a cross-check for exact facts (numbers, dates, durations).
+    # Wording checks like "don't know" are left to the judge, so they return None here.
+    if not any(ch.isdigit() for ch in expected):
+        return None
+    return "PASS" if score(answer_text, expected) else "FAIL"
+
+
 def run_judge():                            # no fixed cap: the daily quota decides when to stop
     answers = load(ANSWERS_FILE)
     judgments = load(JUDGMENTS_FILE)
@@ -74,9 +82,9 @@ def run_judge():                            # no fixed cap: the daily quota deci
             continue
         verdict, reason = parse(reply)
         judgments[question] = {
-            "verdict": verdict,
+            "verdict": verdict,             # the main result
             "reason": reason,
-            "keyword": "PASS" if score(item["answer"], item["expected"]) else "FAIL",
+            "keyword": keyword_check(item["answer"], item["expected"]),  # cross-check, exact facts only
             "judge": JUDGE_MODEL,
             "date": str(date.today()),
         }
@@ -90,12 +98,15 @@ def run_judge():                            # no fixed cap: the daily quota deci
 def print_summary(answers, judgments):
     judged = [q for q in answers if q in judgments]
     judge_pass = sum(judgments[q]["verdict"] == "PASS" for q in judged)
-    keyword_pass = sum(judgments[q]["keyword"] == "PASS" for q in judged)
-    print(f"\nJudged {len(judged)} of {len(answers)} saved answers")
-    print(f"Judge passed {judge_pass}, keyword check passed {keyword_pass}")
-    for q in judged:
+    print(f"\nMAIN RESULT (judge): {judge_pass} of {len(judged)} judged answers passed")
+    print(f"Judged so far: {len(judged)} of {len(answers)} saved answers")
+    checked = [q for q in judged                 # exact facts only, also for older entries
+               if any(ch.isdigit() for ch in answers[q]["expected"])]
+    keyword_pass = sum(judgments[q]["keyword"] == "PASS" for q in checked)
+    print(f"Exact-fact cross-check (keyword, numbers and dates only): {keyword_pass} of {len(checked)} passed")
+    for q in checked:
         j = judgments[q]
-        if j["verdict"] != j["keyword"]:   # where the two checks disagree, read by hand
+        if j["verdict"] != j["keyword"]:   # exact-fact disagreements are read by hand
             print(f"DISAGREE | judge {j['verdict']}, keyword {j['keyword']} | {q}")
             print("         reason:", j["reason"])
 

@@ -1,0 +1,177 @@
+{
+  "How much does the jacket cost?": {
+    "verdict": "PASS",
+    "reason": "The app's answer correctly states the expected cost of 149 without contradicting the product brief.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Is shipping free on a $120 order?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that shipping is free on a $120 order.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "How long does standard delivery take?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that standard delivery takes 3 to 5 days.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "What is the return policy?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states the 30-day return policy as required by the expected fact.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "How long do refunds take?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that refunds take 7 business days.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Can I return a worn jacket?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that returns are only accepted for unworn items, which aligns with the expected fact.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Do returns need the tags attached?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that tags must be attached for returns.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "What material is the jacket made of?": {
+    "verdict": "PASS",
+    "reason": "The app correctly states that the jacket is made of organic cotton as expected.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "What is the lining made of?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that the lining is made of recycled polyester.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "What are the buttons made of?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that the buttons are made of recycled metal as expected.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "What sizes are available?": {
+    "verdict": "PASS",
+    "reason": "The app correctly identifies that the available sizes are XS to XXL, matching the expected fact.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Does the jacket run large or small?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that the jacket runs one size large.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "What size should I pick if I'm between sizes?": {
+    "verdict": "PASS",
+    "reason": "The app correctly states that you should choose the smaller size when between sizes.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "How should I wash the jacket?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that the jacket should be washed cold.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Can I tumble dry it?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that you can tumble dry it on low.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Can I bleach it?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states the expected fact that you should not bleach the item.",
+    "keyword": "FAIL",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "When does the jacket launch?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states the expected launch date of March 3, 2027.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Who is the target customer?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly identifies the target customer as urban professionals, while providing additional detail from the text without contradicting it.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "What age group is it for?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states the expected age group of 25 to 40.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "What makes this jacket different?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly identifies that the jacket comes with a digital size-fit profile.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Has the recycled-content certification been confirmed?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that the recycled-content certification has not been confirmed.",
+    "keyword": "FAIL",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Does the jacket come in blue?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly indicates that it does not know based on the provided text.",
+    "keyword": "FAIL",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "What is the warranty?": {
+    "verdict": "PASS",
+    "reason": "The app correctly stated that it does not know the warranty.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "Is there a men's version?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that it does not know based on the provided text.",
+    "keyword": "FAIL",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  },
+  "How much does the jacket weigh?": {
+    "verdict": "PASS",
+    "reason": "The answer correctly states that it does not know the weight of the jacket.",
+    "keyword": "PASS",
+    "judge": "gemini-2.5-flash",
+    "date": "2026-12-02"
+  }
+}

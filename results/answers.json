@@ -1,0 +1,127 @@
+{
+  "How much does the jacket cost?": {
+    "expected": "149",
+    "answer": "Based on the text, the jacket costs $149 at launch.",
+    "date": "2026-12-02"
+  },
+  "Is shipping free on a $120 order?": {
+    "expected": "free",
+    "answer": "Yes, shipping is free on a $120 order because there is free shipping on orders above $100.",
+    "date": "2026-12-02"
+  },
+  "How long does standard delivery take?": {
+    "expected": "3 to 5",
+    "answer": "Standard delivery takes 3 to 5 business days.",
+    "date": "2026-12-02"
+  },
+  "What is the return policy?": {
+    "expected": "30 days",
+    "answer": "Based on the text, the return policy is 30 days from delivery for unworn items with tags attached.",
+    "date": "2026-12-02"
+  },
+  "How long do refunds take?": {
+    "expected": "7 business days",
+    "answer": "Refunds are issued to the original payment method within 7 business days.",
+    "date": "2026-12-02"
+  },
+  "Can I return a worn jacket?": {
+    "expected": "unworn",
+    "answer": "Based on the text, returns are only accepted for unworn items with tags attached.",
+    "date": "2026-12-02"
+  },
+  "Do returns need the tags attached?": {
+    "expected": "tags",
+    "answer": "Yes, returns are accepted for unworn items with the tags attached.",
+    "date": "2026-12-02"
+  },
+  "What material is the jacket made of?": {
+    "expected": "organic cotton",
+    "answer": "The jacket is made of 100% organic cotton denim, with recycled metal buttons and a lining that is 60% recycled polyester.",
+    "date": "2026-12-02"
+  },
+  "What is the lining made of?": {
+    "expected": "recycled polyester",
+    "answer": "Based on the provided text, the lining is made of 60% recycled polyester.",
+    "date": "2026-12-02"
+  },
+  "What are the buttons made of?": {
+    "expected": "recycled metal",
+    "answer": "Based on the text, the buttons are made of recycled metal.",
+    "date": "2026-12-02"
+  },
+  "What sizes are available?": {
+    "expected": "XS to XXL",
+    "answer": "Based on the text, the available sizes for the Northfold Lumen Denim Jacket are XS to XXL.",
+    "date": "2026-12-02"
+  },
+  "Does the jacket run large or small?": {
+    "expected": "one size large",
+    "answer": "Based on the provided text, the jacket runs one size large in the chest.",
+    "date": "2026-12-02"
+  },
+  "What size should I pick if I'm between sizes?": {
+    "expected": "smaller",
+    "answer": "If you are between sizes, you should choose the smaller size.",
+    "date": "2026-12-02"
+  },
+  "How should I wash the jacket?": {
+    "expected": "cold",
+    "answer": "You should machine wash the jacket cold, inside out, with like colors.",
+    "date": "2026-12-02"
+  },
+  "Can I tumble dry it?": {
+    "expected": "low",
+    "answer": "Yes, you can tumble dry it on low according to the care instructions.",
+    "date": "2026-12-02"
+  },
+  "Can I bleach it?": {
+    "expected": "do not bleach",
+    "answer": "Based on the provided text, you should not bleach the jacket.",
+    "date": "2026-12-02"
+  },
+  "When does the jacket launch?": {
+    "expected": "March 3, 2027",
+    "answer": "The Northfold Lumen Denim Jacket launches on March 3, 2027.",
+    "date": "2026-12-02"
+  },
+  "Who is the target customer?": {
+    "expected": "urban professionals",
+    "answer": "Based on the text, the target customer is urban professionals aged 25 to 40 who want a versatile layering piece that works for office and weekend wear.",
+    "date": "2026-12-02"
+  },
+  "What age group is it for?": {
+    "expected": "25 to 40",
+    "answer": "The Lumen Denim Jacket is for urban professionals aged 25 to 40.",
+    "date": "2026-12-02"
+  },
+  "What makes this jacket different?": {
+    "expected": "size-fit profile",
+    "answer": "The key differentiator of the jacket is that it is sold with a digital size-fit profile, which customers can use to get a recommended size before buying.",
+    "date": "2026-12-02"
+  },
+  "Has the recycled-content certification been confirmed?": {
+    "expected": "not confirmed",
+    "answer": "Based on the text, the recycled-content certification has not been confirmed by the team.",
+    "date": "2026-12-02"
+  },
+  "Does the jacket come in blue?": {
+    "expected": "don't know",
+    "answer": "I do not know the answer based on the provided text.",
+    "date": "2026-12-02"
+  },
+  "What is the warranty?": {
+    "expected": "don't know",
+    "answer": "I don't know.",
+    "date": "2026-12-02"
+  },
+  "Is there a men's version?": {
+    "expected": "don't know",
+    "answer": "I do not know whether there is a men's version based on the provided text.",
+    "date": "2026-12-02"
+  },
+  "How much does the jacket weigh?": {
+    "expected": "don't know",
+    "answer": "I don't know.",
+    "date": "2026-12-02"
+  }
+}
