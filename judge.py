@@ -56,15 +56,13 @@ def parse(reply):
     return match.group(1), reason[:300]
 
 
-def run_judge(limit=20):                    # stay within the free daily allowance
+def run_judge():                            # no fixed cap: the daily quota decides when to stop
     answers = load(ANSWERS_FILE)
     judgments = load(JUDGMENTS_FILE)
     done_today = 0
     for question, item in answers.items():
         if question in judgments:           # skip questions already judged
             continue
-        if done_today >= limit:
-            break
         try:
             reply = judge_one(question, item["expected"], item["answer"])
         except Exception as error:
